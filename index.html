@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Little Dove Ministries shares Bible stories, faith-filled lessons, and family-friendly videos for little hearts.">
+  <meta name="theme-color" content="#f7f4ed">
+  <title>Little Dove Ministries | Little Hearts, Big Faith</title>
+  <style>
+    :root {
+      --ink: #263746;
+      --muted: #61717b;
+      --cream: #f7f4ed;
+      --paper: #fffefa;
+      --blue: #dcebf0;
+      --blue-deep: #426b7b;
+      --gold: #d6ad62;
+      --line: #e8e2d6;
+      --shadow: 0 18px 50px rgba(38,55,70,.09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--cream); color: var(--ink); font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    header { position: sticky; top: 0; z-index: 5; background: rgba(247,244,237,.94); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(232,226,214,.8); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 750; letter-spacing: -.03em; }
+    .mark { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--blue); color: var(--blue-deep); font-size: 23px; }
+    .brand small { display: block; color: var(--muted); font-size: 10px; letter-spacing: .17em; text-transform: uppercase; font-weight: 700; }
+    nav { display: flex; gap: 26px; align-items: center; font-size: 14px; color: #455965; }
+    nav a:hover { color: var(--blue-deep); }
+    .button { display: inline-flex; justify-content: center; align-items: center; gap: 8px; border-radius: 999px; padding: 12px 20px; background: var(--blue-deep); color: white; font-size: 14px; font-weight: 700; box-shadow: 0 8px 20px rgba(66,107,123,.18); }
+    .button:hover { background: #315767; transform: translateY(-1px); }
+    .button.light { background: white; color: var(--blue-deep); border: 1px solid var(--line); box-shadow: none; }
+    .hero { padding: 84px 0 76px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 52px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--blue-deep); font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow:before { content: ""; width: 26px; height: 1px; background: var(--gold); }
+    h1 { max-width: 650px; margin: 18px 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(46px, 6vw, 76px); line-height: 1.03; letter-spacing: -.045em; font-weight: 500; }
+    h1 em { color: var(--blue-deep); font-style: normal; }
+    .lead { max-width: 550px; color: var(--muted); font-size: 18px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .hero-art { min-height: 420px; border-radius: 48% 48% 28px 28px; background: radial-gradient(circle at 50% 34%, #fffefa 0 18%, transparent 18.5%), linear-gradient(145deg, #e5f0f1, #d4e5e9 60%, #c8dce1); position: relative; display: grid; place-items: center; box-shadow: var(--shadow); }
+    .sun { position: absolute; width: 230px; height: 230px; border-radius: 50%; background: #f0dcae; opacity: .75; top: 50px; }
+    .dove { position: relative; font-size: clamp(100px, 16vw, 170px); filter: drop-shadow(0 15px 12px rgba(38,55,70,.12)); }
+    .scripture { position: absolute; bottom: 28px; left: 28px; right: 28px; text-align: center; color: #426b7b; font-family: Georgia, serif; font-size: 19px; font-style: italic; }
+    section { padding: 76px 0; }
+    .section-head { max-width: 650px; margin: 0 auto 34px; text-align: center; }
+    .section-head h2 { font-family: Georgia, serif; font-size: clamp(34px, 4vw, 48px); line-height: 1.12; font-weight: 500; margin: 12px 0; letter-spacing: -.03em; }
+    .section-head p { color: var(--muted); margin: 0; }
+    .features { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .feature { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 27px; }
+    .feature-icon { width: 46px; height: 46px; border-radius: 14px; background: var(--blue); display: grid; place-items: center; font-size: 22px; }
+    .feature h3 { margin: 17px 0 7px; font-family: Georgia, serif; font-size: 23px; font-weight: 500; }
+    .feature p { margin: 0; color: var(--muted); font-size: 15px; }
+    .videos { background: #edf3f2; }
+    .video-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .video-card { background: white; border-radius: 18px; overflow: hidden; border: 1px solid #dfe8e5; }
+    .video-thumb { aspect-ratio: 16/9; display: grid; place-items: center; background: linear-gradient(135deg,#d7e9eb,#f3e8cf); color: var(--blue-deep); font-size: 40px; }
+    .video-body { padding: 20px; }
+    .video-body h3 { margin: 0 0 6px; font-family: Georgia, serif; font-size: 21px; font-weight: 500; }
+    .video-body p { margin: 0; color: var(--muted); font-size: 14px; }
+    .about-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 50px; align-items: center; }
+    .verse-card { background: var(--blue-deep); color: white; padding: 38px; border-radius: 24px; box-shadow: var(--shadow); }
+    .verse-card .cross { font-size: 32px; color: #f0dcae; }
+    .verse-card blockquote { margin: 16px 0; font-family: Georgia, serif; font-size: 27px; line-height: 1.25; }
+    .verse-card small { color: #dcebf0; }
+    .about-copy h2 { font-family: Georgia, serif; font-size: 42px; line-height: 1.1; font-weight: 500; margin: 12px 0; }
+    .about-copy p { color: var(--muted); }
+    .cta { text-align: center; background: #f0e6d1; }
+    .cta h2 { font-family: Georgia, serif; font-size: clamp(34px,4vw,48px); line-height: 1.1; font-weight: 500; margin: 12px 0; }
+    .cta p { color: #657078; max-width: 560px; margin: 0 auto 24px; }
+    footer { padding: 30px 0; background: #263746; color: #e8eef0; }
+    .foot { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; font-size: 13px; }
+    .foot span { color: #b9c8ce; }
+    @media (max-width: 760px) {
+      .nav { padding: 12px 0; align-items: flex-start; }
+      nav { gap: 12px; flex-wrap: wrap; justify-content: flex-end; font-size: 12px; }
+      nav .button { padding: 9px 13px; }
+      .hero { padding: 55px 0; }
+      .hero-grid, .about-grid { grid-template-columns: 1fr; gap: 32px; }
+      .hero-art { min-height: 310px; }
+      .features, .video-grid { grid-template-columns: 1fr; }
+      section { padding: 56px 0; }
+    }
+    @media (max-width: 440px) {
+      .wrap { width: min(100% - 28px, 1120px); }
+      .brand { font-size: 14px; }
+      .brand small { font-size: 8px; }
+      nav { max-width: 170px; }
+      nav a:not(.button) { display: none; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#home" aria-label="Little Dove Ministries home">
+      <span class="mark">🕊</span>
+      <span>Little Dove Ministries<small>Little hearts, big faith</small></span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#stories">Stories</a>
+      <a href="#about">Our mission</a>
+      <a class="button" href="#watch">Watch with us ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Faith-filled stories for growing hearts</span>
+        <h1>Big Bible stories.<br><em>Little hearts.</em></h1>
+        <p class="lead">Discover the wonder of God's Word through warm, engaging Bible stories and simple lessons made for children and families.</p>
+        <div class="actions">
+          <!-- Replace YOUR_CHANNEL_ID with your YouTube channel ID or paste your channel URL below. -->
+          <a class="button" href="https://www.youtube.com/" target="_blank" rel="noopener">Watch our videos ↗</a>
+          <a class="button light" href="#stories">Explore the stories</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="A dove symbolizing peace">
+        <div class="sun"></div>
+        <div class="dove">🕊️</div>
+        <div class="scripture">“Let the little children come to me.”<br><strong>— Mark 10:14</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stories">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Learn, love, and grow</span>
+        <h2>Stories that plant seeds of faith</h2>
+        <p>Explore timeless Bible adventures and discover the lessons of courage, kindness, forgiveness, and God's love.</p>
+      </div>
+      <div class="features">
+        <article class="feature"><div class="feature-icon">🌈</div><h3>God's Promises</h3><p>Discover the story of Noah and the rainbow, and remember that God keeps His promises.</p></article>
+        <article class="feature"><div class="feature-icon">🛡️</div><h3>Courage & Faith</h3><p>Meet David, Daniel, Esther, and others who trusted God when life felt challenging.</p></article>
+        <article class="feature"><div class="feature-icon">❤️</div><h3>Jesus Loves Us</h3><p>Learn about Jesus' miracles, parables, kindness, and amazing love for every child.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="videos" id="watch">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Watch and discover</span>
+        <h2>Come along on a Bible adventure</h2>
+        <p>New stories and videos can be featured here as your channel grows.</p>
+      </div>
+      <div class="video-grid">
+        <article class="video-card"><div class="video-thumb">▶</div><div class="video-body"><h3>Noah and the Great Flood</h3><p>A story about trusting God and His promises.</p></div></article>
+        <article class="video-card"><div class="video-thumb">✦</div><div class="video-body"><h3>David and Goliath</h3><p>A lesson in courage and trusting God.</p></div></article>
+        <article class="video-card"><div class="video-thumb">♡</div><div class="video-body"><h3>Jesus Welcomes the Children</h3><p>A reminder that every child is precious to Jesus.</p></div></article>
+      </div>
+      <p style="text-align:center;color:#61717b;font-size:13px;margin:22px 0 0">These are featured story ideas. Replace this section with links or embedded videos from your YouTube channel when they are published.</p>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about-grid">
+      <div class="verse-card"><div class="cross">✝</div><blockquote>“Your word is a lamp to my feet and a light to my path.”</blockquote><small>Psalm 119:105</small></div>
+      <div class="about-copy">
+        <span class="eyebrow">A little about us</span>
+        <h2>Helping little hearts grow in God's love.</h2>
+        <p>At Little Dove Ministries, our heart is to make the Bible welcoming and meaningful for children. Through engaging storytelling and faith-filled lessons, we hope to encourage families to learn about God's Word together.</p>
+        <p>Our prayer is that every story inspires kindness, courage, compassion, and a growing love for Jesus.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <span class="eyebrow">Let's grow in faith together</span>
+      <h2>There's a story for every little heart.</h2>
+      <p>Gather the family, open your hearts, and join us as we explore the wonderful stories of the Bible.</p>
+      <a class="button" href="https://www.youtube.com/" target="_blank" rel="noopener">Visit our YouTube channel ↗</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><strong>🕊 Little Dove Ministries</strong><br><span>Little hearts, big faith.</span></div>
+    <span>© <span id="year"></span> Little Dove Ministries. All rights reserved.</span>
+  </div>
+</footer>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
